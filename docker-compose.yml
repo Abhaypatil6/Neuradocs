@@ -1,0 +1,14 @@
+services:
+  neuradocs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neuradocs
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <div>
+            <h1>NeuraDocs</h1>
+            <p>Documentation intelligence</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2>Ingest Sources</h2>
+          <p>Add one or more documentation URLs to your knowledge base.</p>
+          <textarea id="urlInput" placeholder="https://fastapi.tiangolo.com/&#10;https://docs.python.org/3/"></textarea>
+          <input id="namespaceInput" type="text" placeholder="Namespace (optional)" />
+          <button id="ingestButton">Index Documentation</button>
+          <div id="ingestStatus" class="status"></div>
+        </section>
+
+        <section class="panel">
+          <h2>System Snapshot</h2>
+          <div id="stats" class="stats-grid">
+            <div><span>Documents</span><strong id="docCount">0</strong></div>
+            <div><span>Chunks</span><strong id="chunkCount">0</strong></div>
+            <div><span>Vectors</span><strong id="vectorCount">0</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Recent Sources</h2>
+          <ul id="sourceList" class="source-list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat-layout">
+        <header class="chat-header">
+          <div>
+            <h2>Ask your docs anything</h2>
+            <p>Grounded answers from indexed documentation with source citations.</p>
+          </div>
+          <button id="themeToggle" class="ghost-button">Toggle theme</button>
+        </header>
+
+        <section id="chatHistory" class="chat-history">
+          <article class="message assistant">
+            <div class="avatar">AI</div>
+            <div class="bubble">
+              <p>Index a documentation URL, then ask a question to start your retrieval workflow.</p>
+            </div>
+          </article>
+        </section>
+
+        <form id="queryForm" class="chat-input">
+          <input id="questionInput" type="text" placeholder="What is dependency injection?" />
+          <input id="topKInput" type="number" min="1" max="10" value="5" />
+          <button type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
